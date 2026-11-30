@@ -1,0 +1,23 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: parking-service
+  mongodb:
+    host: ${MONGO_HOST:localhost}
+    port: ${MONGO_PORT:27017}
+    database: ${MONGO_DB:parking_db}
+    username: ${MONGO_USER:smart_parking}
+    password: ${MONGO_PASSWORD:smart_parking}
+    authentication-database: admin
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: parking-service
+      auto-offset-reset: earliest
+
+smart-parking:
+  kafka:
+    topics:
+      ticket-closed: ticket.closed

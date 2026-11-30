@@ -1,0 +1,22 @@
+server:
+  port: ${SERVER_PORT:8087}
+
+spring:
+  application:
+    name: notification-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: notification-service
+      auto-offset-reset: earliest
+
+smart-parking:
+  kafka:
+    topics:
+      customer-created: customer.created
+      ticket-opened: ticket.opened
+      ticket-closed: ticket.closed
+      subscription-created: subscription.created
+      subscription-canceled: subscription.canceled
+      payment-created: payment.created
+      payment-confirmed: payment.confirmed
